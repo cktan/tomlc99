@@ -95,6 +95,8 @@ static char *STRNDUP(const char *s, size_t n) {
  * Return #bytes consumed or -1 on failure.
  */
 int toml_utf8_to_ucs(const char *orig, int len, int64_t *ret) {
+  if (len < 1)
+    return -1;
   const unsigned char *buf = (const unsigned char *)orig;
   unsigned i = *buf++;
   int64_t v;
