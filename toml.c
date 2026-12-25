@@ -1863,6 +1863,9 @@ static int next_token(context_t *ctx, int dotisspecial) {
 }
 
 const char *toml_key_in(const toml_table_t *tab, int keyidx) {
+  if (keyidx < 0)
+    return 0;
+
   if (keyidx < tab->nkval)
     return tab->kval[keyidx]->key;
 

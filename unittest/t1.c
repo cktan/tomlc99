@@ -69,5 +69,18 @@ int main(int argc, const char *argv[]) {
          0 == memcmp(buf, xxbuf, xxsize));
   assert(toml_utf8_to_ucs(buf, xxsize, &code) == xxsize && code == xxcode);
 
+  {
+    char doc[] = "a = 1\n[sec]\nb = 2\n";
+    char errbuf[128];
+    toml_table_t *tab = toml_parse(doc, errbuf, sizeof(errbuf));
+    assert(tab != NULL);
+    assert(toml_key_in(tab, -1) == NULL);
+    assert(toml_key_in(tab, -1000000) == NULL);
+    assert(toml_key_in(tab, 0) != NULL);
+    assert(toml_key_in(tab, 1) != NULL);
+    assert(toml_key_in(tab, 2) == NULL);
+    toml_free(tab);
+  }
+
   return 0;
 }
